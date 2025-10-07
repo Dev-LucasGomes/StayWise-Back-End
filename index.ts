@@ -1,6 +1,7 @@
 import express from "express"
 import cors from "cors"
 import employeeRouter from "./routes/employees.js"
+import managerRouter from "./routes/manager.js"
 
 const app = express()
 const hostname = "http://localhost"
@@ -19,7 +20,8 @@ app.get("/", (_, response) => {
     })
 })
 
-app.use("/employees", employeeRouter)
+// app.use("/employees", employeeRouter)
+app.use("/manager", managerRouter)
 
 app.listen(port, () => {
     console.log(`API rodando em ${hostname}:${port}`)

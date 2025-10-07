@@ -1,9 +1,9 @@
 export interface IEmployee {
-    ID_Funcionario?: number
-    ID_Perfil?: number
-    Nome?: string
-    Email?: string
-    Senha_Hash?: string
-    Ativo?: boolean
-    Data_Criacao?: Date
+    id_funcionario?: number;
+    id_perfil: number;      // Essencial para o cadastro
+    nome: string;
+    email: string;
+    senha_hash: string;
+    ativo?: boolean;
+    data_criacao?: Date;
 }
