@@ -12,7 +12,7 @@ export default class EmployeeModel extends Model {
     async getUserByEmail(email: string) {
         const res = await this.find(`Email = '${email}'`)
 
-        // console.log(res)
+        console.log(res)
 
         this.data = res as IEmployee
         return this

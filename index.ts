@@ -1,11 +1,6 @@
 import express from "express"
 import cors from "cors"
-import { config } from "dotenv"
-import Postgres from "./database/postgres.js"
 import employeeRouter from "./routes/employees.js"
-import sql from "./database/postgres.js"
-
-config()
 
 const app = express()
 const hostname = "http://localhost"

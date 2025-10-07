@@ -9,9 +9,9 @@ export const login = async (req: Request, res: Response) => {
     const { email, password } = req.body
 
     try {
-        const employee = (await instance.getUserByEmail(email)).fetch() as IEmployee
+        const employee = await instance.getUserByEmail(email)
 
-        console.log(email, password, employee)
+        console.log(email, password, employee.fetch())
 
         // if (!employee) {
         //     res.status(404).json({
@@ -39,14 +39,14 @@ export const login = async (req: Request, res: Response) => {
         //     return
         // }
 
-        // res.status(201).json({
-        //     success: true,
-        //     statusCode: 201,
-        //     body: {
-        //         employee,
-        //         token: 0
-        //     }
-        // })
+        res.status(201).json({
+            // success: true,
+            // statusCode: 201,
+            // body: {
+            //     employee,
+            //     token: 0
+            // }
+        })
     } catch (error) {
         console.log(error)
         res.status(500).json({
