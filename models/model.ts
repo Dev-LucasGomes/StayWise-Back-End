@@ -1,6 +1,4 @@
-import Postgres from "../database/postgres.js"
-
-const { sql } = Postgres
+import sql from "../database/postgres.js"
 
 export default abstract class Model {
     protected entity: string
@@ -10,15 +8,11 @@ export default abstract class Model {
     }
 
     public async find(terms?: string) {
-        const query = `SELECT * FROM ${this.entity}` + terms ? ` WHERE ${terms}` : ""
+        const query = `SELECT * FROM ${this.entity}` + (terms ? ` WHERE ${terms}` : "")
 
-        try {
-            if (sql) {
-                const res = await sql`${query}`
-                return res
-            }
-        } catch (error) {
-            console.error(error)
-        }
+        console.log(query)
+
+        const res = await sql`${query}`
+        return res
     }
 }
