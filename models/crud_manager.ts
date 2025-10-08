@@ -1,40 +1,13 @@
 import sql from "../database/postgres.js";
 import type { IEmployee } from "../types/employee.js";
-import Model from "./model.js";
+import EmployeeModel from "./employee_model.js";
 
-export default class EmployeeModel extends Model{
-    constructor() {
-        super("Funcionarios")
-    }
-
-    /**
-     * Lista todos os funcionários e seus perfis.
-     */
-    public async findAll() {
-        const employees = await sql`
-            SELECT f.id_funcionario, f.nome, f.email, f.ativo, p.nome_perfil
-            FROM Funcionarios f
-            INNER JOIN Perfis p ON f.id_perfil = p.id_perfil
-            ORDER BY f.nome ASC
-        `;
-        return employees;
-    }
-
-    /**
-     * Encontra um funcionário específico pelo email.
-     */
-    public async findByEmail(email: string) {
-        const [employee] = await sql<IEmployee[]>`
-            SELECT * FROM Funcionarios WHERE email = ${email}
-        `;
-        return employee;
-    }
-
+export default class ManagerModel extends EmployeeModel {
     /**
      * Cria um novo funcionário no banco de dados.
      */
     public async create(employee: Omit<IEmployee, 'id_funcionario' | 'ativo' | 'data_criacao'>) {
-        // CORREÇÃO: Desestruturação com letras minúsculas para combinar com o tipo IEmployee
+
         const { nome, email, senha_hash, id_perfil } = employee;
 
         const [newEmployee] = await sql<IEmployee[]>`
@@ -50,7 +23,7 @@ export default class EmployeeModel extends Model{
      * Atualiza os dados de um funcionário existente.
      */
     public async update(id: number, employee: Pick<IEmployee, 'nome' | 'email' | 'id_perfil'>) {
-        // CORREÇÃO: Desestruturação com letras minúsculas
+
         const { nome, email, id_perfil } = employee;
 
         const [updatedEmployee] = await sql<IEmployee[]>`

@@ -1,11 +1,11 @@
 import type { Request, Response } from "express"
-import EmployeeModel from '../models/crud_manager.js';
 import bcrypt from 'bcrypt';
+import ManagerModel from "../models/crud_manager.js";
 
-const employeeModel = new EmployeeModel ();
+const employeeModel = new ManagerModel ();
 const SALT_ROUNDS = 10; // Fator de custo para o hash da senha
 
-export default class EmployeeController {
+export default class ManagerController {
 
     /**
      * Fluxo Principal – Cadastrar novo usuário (FP01 a FP06)
@@ -16,13 +16,25 @@ export default class EmployeeController {
 
             // Validação de campos obrigatórios (FE4.2)
             if (!nome || !email || !senha || !id_perfil) {
-                return res.status(400).json({ message: "Todos os campos são obrigatórios." });
+                return res.status(400).json({
+                    success: false,
+                    statusCode: 400,
+                    body: {
+                        text: "Todos os campos são obrigatorios"
+                    }
+                });
             }
 
             // Verifica se o e-mail já existe (FE4.1)
             const existingEmployee = await employeeModel.findByEmail(email);
             if (existingEmployee) {
-                return res.status(409).json({ message: "O e-mail informado já está em uso." });
+                return res.status(409).json({
+                    success: false,
+                    statusCode: 409,
+                    body: {
+                        text: "O email informado ja esta em uso"
+                    }
+                });
             }
 
             // Criptografa a senha antes de salvar
@@ -30,11 +42,23 @@ export default class EmployeeController {
 
             const newEmployee = await employeeModel.create({ nome, email, senha_hash, id_perfil });
             
-            return res.status(201).json({ message: "Usuário cadastrado com sucesso!", employee: newEmployee });
+            return res.status(201).json({
+                success: true,
+                statusCode: 201,
+                body: {
+                    text: "Usuario cadastrado com sucesso!", newEmployee
+                }
+            });
 
         } catch (error) {
             console.error("Erro ao criar funcionário:", error);
-            return res.status(500).json({ message: "Erro interno no servidor." });
+            return res.status(500).json({
+                success: false,
+                statusCode: 500,
+                body: {
+                    text: "Erro interno do servidor"
+                }
+            });
         }
     }
 
@@ -44,10 +68,22 @@ export default class EmployeeController {
     public async getAll(req: Request, res: Response) {
         try {
             const employees = await employeeModel.findAll();
-            return res.status(200).json(employees);
+            return res.status(200).json({
+                success: true,
+                statusCode: 200,
+                body: {
+                   employees
+                }
+            });
         } catch (error) {
             console.error("Erro ao listar funcionários:", error);
-            return res.status(500).json({ message: "Erro interno no servidor." });
+            return res.status(500).json({
+                success: false,
+                statusCode: 500,
+                body: {
+                    text: "Erro interno do servidor"
+                }
+            });
         }
     }
 
@@ -60,20 +96,44 @@ export default class EmployeeController {
             const { nome, email, id_perfil } = req.body;
 
             if (!nome || !email || !id_perfil) {
-                return res.status(400).json({ message: "Os campos nome, email e id_perfil são obrigatórios." });
+                return res.status(400).json({
+                    success: false,
+                    statusCode: 400,
+                    body: {
+                        text: "Os campos nome, email e id_perfil são obrigatórios."
+                    }
+                });
             }
 
             const updatedEmployee = await employeeModel.update(Number(id), { nome, email, id_perfil });
 
             if (!updatedEmployee) {
-                return res.status(404).json({ message: "Funcionário não encontrado." });
+                return res.status(404).json({
+                    success: false,
+                    statusCode: 404,
+                    body: {
+                        text: "Funcionário não encontrado."
+                    }
+                });
             }
 
-            return res.status(200).json({ message: "Usuário atualizado com sucesso!", employee: updatedEmployee });
+            return res.status(200).json({
+                success: true,
+                statusCode: 200,
+                body: {
+                    text: "Usuário atualizado com sucesso!"
+                }
+            });
 
         } catch (error) {
             console.error("Erro ao atualizar funcionário:", error);
-            return res.status(500).json({ message: "Erro interno no servidor." });
+            return res.status(500).json({
+                success: false,
+                statusCode: 500,
+                body: {
+                    text: "Erro interno do servidor."
+                }
+            });
         }
     }
 
@@ -86,14 +146,32 @@ export default class EmployeeController {
             const deactivatedEmployee = await employeeModel.deactivate(Number(id));
 
             if (!deactivatedEmployee) {
-                return res.status(404).json({ message: "Funcionário não encontrado." });
+                return res.status(404).json({
+                    success: false,
+                    statusCode: 404,
+                    body: {
+                        text: "Funcionário não encontrado."
+                    }
+                });
             }
 
-            return res.status(200).json({ message: "Usuário desativado com sucesso!" });
+            return res.status(200).json({
+                success: true,
+                statusCode: 200,
+                body: {
+                    text: "Usuario desativado com sucesso!"
+                }
+            });
 
         } catch (error) {
             console.error("Erro ao desativar funcionário:", error);
-            return res.status(500).json({ message: "Erro interno no servidor." });
+            return res.status(500).json({
+                success: false,
+                statusCode: 500,
+                body: {
+                    text: "Erro interno do servidor"
+                }
+            });
         }
     }
 }
