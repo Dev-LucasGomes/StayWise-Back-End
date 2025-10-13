@@ -6,15 +6,27 @@ const guestModel = new GuestModel();
 export default class GuestController {
     async create(req: Request, res: Response) {
         try {
-            const { nome_completo } = req.body;
+            const { nome_completo, email, documento, telefone, data_nascimento } = req.body;
 
             // Validação de campos obrigatórios
-            if (!nome_completo) {
+            if (!nome_completo || !email || !documento) {
                 return res.status(400).json({
                     success: false,
                     statusCode: 400,
                     body: {
-                        text: "O campo 'nome_completo' é obrigatório."
+                        text: "Todos os campos são obrigatórios."
+                    }
+                });
+            }
+
+            // Verifica se o e-mail já existe
+            const existingGuest = await guestModel.findByEmail(email);
+            if (existingGuest) {
+                return res.status(409).json({
+                    success: false,
+                    statusCode: 409,
+                    body: {
+                        text: "O email informado ja esta em uso"
                     }
                 });
             }

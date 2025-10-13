@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import RoomController from '../controllers/room.js';
+import { authMiddleware } from '../middlewares/auth.js';
 // import { authMiddleware, managerMiddleware } from '../middlewares/auth.js'; // Proteger rotas
 
 const roomRouter = Router();
@@ -13,8 +14,8 @@ roomRouter.post('/types', roomController.createRoomType);
 roomRouter.get('/types', roomController.getAllRoomTypes);
 
 // Rotas para Quartos
-roomRouter.post('/', roomController.createRoom);
-roomRouter.get('/', roomController.getAllRooms);
-roomRouter.put('/:id', roomController.updateRoom);
+roomRouter.post('/', authMiddleware, roomController.createRoom);
+roomRouter.get('/', authMiddleware, roomController.getAllRooms);
+roomRouter.put('/:id', authMiddleware, roomController.updateRoom);
 
 export default roomRouter;

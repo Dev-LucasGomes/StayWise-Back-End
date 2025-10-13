@@ -1,9 +1,10 @@
 import type { Request, Response } from "express"
 import bcrypt from "bcryptjs"
-import type { IEmployee } from "../types/employee.js"
+import jwt from "jsonwebtoken"
 import ManagerModel from "../models/crud_manager.js"
 
 const instance = new ManagerModel()
+const JWT_SECRET = process.env.JWT_SECRET;
 
 export const login = async (req: Request, res: Response) => {
     const { email, password } = req.body
@@ -37,6 +38,8 @@ export const login = async (req: Request, res: Response) => {
             return
         }
 
+        const token = jwt.sign({ id: employee.id_funcionario }, JWT_SECRET!, { expiresIn: "7d" })
+
         const { senha_hash, ...employeeRest } = employee
 
         res.status(201).json({
@@ -44,7 +47,7 @@ export const login = async (req: Request, res: Response) => {
             statusCode: 201,
             body: {
                 employee: employeeRest,
-                token: 0
+                token
             }
         })
     } catch (error) {

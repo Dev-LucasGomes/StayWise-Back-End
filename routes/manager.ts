@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import EmployeeController from '../controllers/manager.js';
+import { authMiddleware } from '../middlewares/auth.js';
 // import { authMiddleware, managerMiddleware } from '../middlewares/auth.js'; // IMPORTANTE!
 
 const managerRouter = Router();
@@ -11,15 +12,15 @@ const employeeController = new EmployeeController();
 
 
 // Rota para criar um novo funcionário (POST /api/employees)
-managerRouter.post('/', employeeController.create);
+managerRouter.post('/', authMiddleware, employeeController.create);
 
 // Rota para listar todos os funcionários (GET /api/employees)
-managerRouter.get('/', employeeController.getAll);
+managerRouter.get('/', authMiddleware, employeeController.getAll);
 
 // Rota para atualizar um funcionário (PUT /api/employees/:id)
-managerRouter.put('/:id', employeeController.update);
+managerRouter.put('/:id', authMiddleware, employeeController.update);
 
 // Rota para desativar um funcionário (PATCH /api/employees/:id/deactivate)
-managerRouter.patch('/:id/deactivate', employeeController.deactivate);
+managerRouter.patch('/:id/deactivate', authMiddleware, employeeController.deactivate);
 
 export default managerRouter;

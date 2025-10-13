@@ -9,9 +9,9 @@ export default class GuestModel {
             INSERT INTO hospedes (nome_completo, email, telefone, documento)
             VALUES (
                 ${nome_completo},
-                ${email ?? null},
+                ${email},
                 ${telefone ?? null},
-                ${documento ?? null}
+                ${documento}
             )
             RETURNING *
         `;
@@ -20,5 +20,15 @@ export default class GuestModel {
 
     async findAll() {
         return await sql<IGuest[]>`SELECT * FROM hospedes ORDER BY nome_completo ASC`;
+    }
+
+    /**
+     * Encontra um hóspede específico pelo email.
+     */
+    public async findByEmail(email: string) {
+        const [guest] = await sql<IGuest[]>`
+            SELECT * FROM hospedes WHERE email = ${email}
+        `;
+        return guest;
     }
 }

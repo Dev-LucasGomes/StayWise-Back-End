@@ -2,11 +2,12 @@
 
 import { Router } from 'express';
 import GuestController from '../controllers/guest.js';
+import { authMiddleware } from '../middlewares/auth.js';
 
 const guestRoutes = Router();
 const guestController = new GuestController();
 
-guestRoutes.post('/', guestController.create);
-guestRoutes.get('/', guestController.getAll);
+guestRoutes.post('/', authMiddleware, guestController.create);
+guestRoutes.get('/', authMiddleware, guestController.getAll);
 
 export default guestRoutes;

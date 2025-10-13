@@ -16,7 +16,7 @@ declare global {
 }
 
 // Chave secreta para assinar o token. Mova para seu arquivo .env no futuro!
-const JWT_SECRET = process.env.JWT_SECRET || 'seu-segredo-super-secreto';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 export const authMiddleware = (req: Request, res: Response, next: NextFunction) => {
     const authHeader = req.headers.authorization;
@@ -31,7 +31,7 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction) 
     const token = authHeader.split(' ')[1];
 
     try {
-        const decoded = jwt.verify(token!, JWT_SECRET) as unknown as { id: number; profileId: number };
+        const decoded = jwt.verify(token!, JWT_SECRET!) as unknown as { id: number; profileId: number };
         req.user = decoded; // Adiciona os dados do usuário (id, profileId) à requisição
         next(); // Continua para a próxima função (o controller)
     } catch (error) {
