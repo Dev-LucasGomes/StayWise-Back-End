@@ -7,7 +7,7 @@ const instance = new ManagerModel()
 const JWT_SECRET = process.env.JWT_SECRET;
 
 export const login = async (req: Request, res: Response) => {
-    const { email, password } = req.body
+    const { email, senha } = req.body
 
     try {
         const employee = await instance.findByEmail(email)
@@ -17,14 +17,14 @@ export const login = async (req: Request, res: Response) => {
                 success: false,
                 statusCode: 404,
                 body: {
-                    text: "Funcionário não encontrado."
+                    text: "E-mail não cadastrado."
                 }
             })
 
             return
         }
 
-        const checkPassword = await bcrypt.compare(password, employee.senha_hash!)
+        const checkPassword = await bcrypt.compare(senha, employee.senha_hash!)
 
         if (!checkPassword) {
             res.status(422).json({

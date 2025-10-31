@@ -2,7 +2,8 @@ import type { Request, Response } from "express"
 import bcrypt from 'bcrypt';
 import ManagerModel from "../models/crud_manager.js";
 
-const employeeModel = new ManagerModel ();
+
+const employeeModel = new ManagerModel();
 const SALT_ROUNDS = 10; // Fator de custo para o hash da senha
 
 export default class ManagerController {
@@ -41,12 +42,12 @@ export default class ManagerController {
             const senha_hash = await bcrypt.hash(senha, SALT_ROUNDS);
 
             const newEmployee = await employeeModel.create({ nome, email, senha_hash, id_perfil });
-            
+
             return res.status(201).json({
                 success: true,
                 statusCode: 201,
                 body: {
-                    text: "Usuario cadastrado com sucesso!", newEmployee
+                    text: "Usuario cadastrado com sucesso!", employee: newEmployee
                 }
             });
 
@@ -72,7 +73,7 @@ export default class ManagerController {
                 success: true,
                 statusCode: 200,
                 body: {
-                   employees
+                    employees
                 }
             });
         } catch (error) {
@@ -86,6 +87,30 @@ export default class ManagerController {
             });
         }
     }
+    public async getEmployeeById(req: Request, res: Response) {
+        try {
+            const { id } = req.params;
+            const employee = await employeeModel.findById(id!);
+
+            if (!employee) {
+                return res.status(404).json({
+                    success: false,
+                    text: 'Funcionário não encontrado.'
+                });
+            }
+            return res.status(200).json({
+                success: true,
+                body: { employee }
+            });
+
+        } catch (error) {
+            console.error('Erro ao buscar funcionário por ID:', error);
+            return res.status(500).json({
+                success: false,
+                text: 'Erro interno no servidor.'
+            });
+        }
+    };
 
     /**
      * Fluxo Alternativo – Editar usuário existente (FA4.1)

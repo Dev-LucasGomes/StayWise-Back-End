@@ -16,7 +16,7 @@ managerRouter.post('/', authMiddleware, employeeController.create);
 
 // Rota para listar todos os funcionários (GET /api/employees)
 managerRouter.get('/', authMiddleware, employeeController.getAll);
-
+managerRouter.get('/:id', authMiddleware, employeeController.getEmployeeById);
 // Rota para atualizar um funcionário (PUT /api/employees/:id)
 managerRouter.put('/:id', authMiddleware, employeeController.update);
 

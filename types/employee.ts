@@ -4,6 +4,6 @@ export interface IEmployee {
     nome: string;
     email: string;
     senha_hash: string;
-    ativo?: boolean;
+    status?: string;
     data_criacao?: Date;
 }
